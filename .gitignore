@@ -1,2 +1,4 @@
 
 .codegpt
+.env
+Server/.env
