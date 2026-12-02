@@ -50,7 +50,8 @@ export const Cart = ({ dataa }) => {
       <div className="Cart-section sm:mx-20 gap-6 sm:flex">
         <div className="">
           <>
-          <table className="border-2 w-full h-20 overflow-y-scroll">
+          <div className="cart-table-wrap">
+          <table className="border-2 w-full h-20">
             <thead>
               <tr className="border-b-2 text-lg bg-slate-300">
                 <td></td>
@@ -75,6 +76,7 @@ export const Cart = ({ dataa }) => {
                );
               })}
           </table>
+          </div>
           <div className="flex gap-8 text-lg my-2 sm:mx-0 mx-4"><div className="w-full "><Link to={"/checkout"}><button className="text-[#2b5e5d] border-[#2b5e5d] border-2 w-full py-2 bg-white sm:text-lg  text-sm my-2 rounded-md">Proceed To Checkout</button></Link></div>
           <div className="w-full"><Link to={"/collections"}><button className="bg-[#2b5e5d] border-[#2b5e5d] w-full py-2 border-2 text-white sm:text-lg text-sm my-2 rounded-md">Continue To Shopping</button></Link></div></div>
           </>

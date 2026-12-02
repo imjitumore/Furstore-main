@@ -57,7 +57,7 @@ export const ProductsDetails = ({ data , setdataa ,dataa}) => {
   useEffect(() => {
     if (!product?.name) return;
 
-    fetch(`http://localhost:5000/api/products/${encodeURIComponent(product.name)}/reviews`)
+    fetch(`/api/products/${encodeURIComponent(product.name)}/reviews`)
       .then((res) => res.json())
       .then((data) => setReviews(Array.isArray(data) ? data : []))
       .catch((err) => console.error("Failed to fetch product reviews:", err));
@@ -83,7 +83,7 @@ export const ProductsDetails = ({ data , setdataa ,dataa}) => {
 
     try {
       const response = await fetch(
-        `http://localhost:5000/api/products/${encodeURIComponent(product.name)}/reviews`,
+        `/api/products/${encodeURIComponent(product.name)}/reviews`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -118,7 +118,7 @@ export const ProductsDetails = ({ data , setdataa ,dataa}) => {
     console.log(user);
     try {
       const response = await fetch(
-        `http://localhost:5000/api/wishlist/${user.email}`,
+        `/api/wishlist/${user.email}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
@@ -206,7 +206,7 @@ export const ProductsDetails = ({ data , setdataa ,dataa}) => {
           </div>
           <hr />
           
-          <div className="sm:flex gap-6">
+          <div className="product-actions sm:flex gap-6">
             <div><button onClick={wishList} className="text-sm text-white py-3 sm:px-6 px-6 rounded-md font-bold my-3 bg-[#387581] hover:bg-black transition-all duration-500"> <FontAwesomeIcon icon={faCartShopping}/> Add To WishList</button></div>
             <div><Link to={"/cart"}><button onClick={()=>getData(product)} className="text-sm text-white py-3 sm:px-10 px-6 rounded-md w-full font-bold my-3 bg-[#387581] transition-all duration-500 hover:bg-black"><FontAwesomeIcon icon={faCartShopping}/>  Add To Cart</button></Link></div>
             <div><Link to={"/checkout"}><button onClick={()=>getData(product)} className="text-sm text-white py-3 sm:px-10 px-8 rounded-md font-bold my-3 bg-[#387581] hover:bg-black transition-all duration-500"> <FontAwesomeIcon icon={faCartShopping}/> Buy Now</button></Link></div>

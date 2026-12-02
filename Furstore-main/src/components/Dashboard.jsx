@@ -378,7 +378,7 @@ function UserDashboard({ user, setPage }) {
     }
 
     fetch(
-      `http://localhost:5000/api/getWishlist/${loggedUser.email}`
+      `/api/getWishlist/${loggedUser.email}`
     )
       .then((response) => response.json())
       .then((data) => {
@@ -878,7 +878,7 @@ function WishList() {
 
 
     fetch(
-      `http://localhost:5000/api/getWishlist/${user.email}`
+      `/api/getWishlist/${user.email}`
     )
       .then((response) => {
 
@@ -1292,7 +1292,7 @@ function ChangePassword() {
     try {
 
       const response = await fetch(
-        `http://localhost:5000/api/changepassword/${userId}`,
+        `/api/changepassword/${userId}`,
         {
           method: "POST",
 

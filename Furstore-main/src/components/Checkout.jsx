@@ -12,10 +12,10 @@ console.log(dataa)
   return (
     <>
       <div>
-        <p className="text-2xl py-4 px-16 font-semibold fixed border-2 w-full bg-white">Venam Furstore</p>
+        <p className="text-2xl py-4 px-4 sm:px-16 font-semibold sticky top-0 z-10 border-2 w-full bg-white">Venam Furstore</p>
         <hr />
-        <div className="grid sm:grid-cols-2 w-full ">
-          <div className="sm:px-20 px-6  my-20  sm:w-[115%] w-full  ">
+        <div className="checkout-layout grid w-full ">
+          <div className="checkout-form sm:px-20 px-6 my-20 w-full">
             <label
               className="text-xl  font-semibold py-2  my-1"
               htmlFor="CONTACT"
@@ -113,18 +113,18 @@ console.log(dataa)
             <p className="text-sm my-1">All rights reserved Vinova Furstore</p>
           </div>
           
-          <div className="bg-[#ffffff] sm:fixed border-l-2 sm:top-20 h-full right-0 sm:w-[43%]" >
+          <div className="checkout-summary bg-[#ffffff] border-l-2" >
             <p className="text-xl mx-16 my-4 ">Products</p>
             {data.map((item) => {
             return (
               <>
-                <div key={item.id} className="flex justify-around h-28  items-center">
+                <div key={item.id} className="checkout-summary-item min-h-28">
                   <img
-                    className="h-24 border-2 rounded-lg "
+                    className="border-2 rounded-lg"
                     src={item.image}
                     alt=""
                   />{" "}
-                  <p className="text-lg font-semibold">{item.name}</p>{" "}
+                  <p className="text-lg font-semibold flex-1">{item.name}</p>{" "}
                   <p className="text-[orange] font-semibold">${item.price}</p>
                 </div>
               </>

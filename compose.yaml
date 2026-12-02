@@ -1,0 +1,22 @@
+
+services:
+
+  backend:
+    build:
+      context: ./Server
+    container_name: furstore-backend
+    env_file:
+      - ./Server/.env
+    expose:
+      - "5000"
+    restart: unless-stopped
+
+  frontend:
+    build:
+      context: ./Furstore-main
+    container_name: furstore-frontend
+    ports:
+      - "8080:80"
+    depends_on:
+      - backend
+    restart: unless-stopped

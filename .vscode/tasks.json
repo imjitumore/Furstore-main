@@ -1,0 +1,49 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Inspect repository state",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"F:\\Furstore-main",
+				"status",
+				"--short",
+				"--branch"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Review responsive changes",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"F:\\Furstore-main",
+				"diff",
+				"--",
+				"Furstore-main/src/index.css",
+				"Furstore-main/src/components/Cart.jsx",
+				"Furstore-main/src/components/Checkout.jsx",
+				"Furstore-main/src/components/ProductsDetails.jsx"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		},
+		{
+			"label": "Check configured Git remote",
+			"type": "shell",
+			"command": "git",
+			"args": [
+				"-C",
+				"F:\\Furstore-main",
+				"remote",
+				"-v"
+			],
+			"isBackground": false,
+			"problemMatcher": []
+		}
+	]
+}

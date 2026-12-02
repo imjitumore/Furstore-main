@@ -225,6 +225,6 @@
 
 
     // Start the server
-    app.listen(port, () => {
-        console.log("Server Running on port " + port);
-    });
+ app.listen(port, "0.0.0.0", () => {
+  console.log(`Server running on port ${port}`);
+});

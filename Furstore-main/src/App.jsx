@@ -64,7 +64,7 @@ function App() {
   
     useEffect(() => {
       const getProducts = async () => {
-        const response = await fetch("http://localhost:5000/api/getProducts");
+        const response = await fetch("/api/getProducts");
         const result = await response.json();
         setData(result.products);
       };
