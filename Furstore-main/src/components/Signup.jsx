@@ -1,4 +1,5 @@
 import Reactc, { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config";
 import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -37,7 +38,7 @@ export const Signup = () => {
   };
 
   async function signup() {
-    const response = await fetch("/api/signup", {
+    const response = await fetch(`${API_BASE_URL}/api/signup`, {
       method: "POST",
       headers: { "Content-type": "application/json" },
       body: JSON.stringify({ email, password, fname, lname }),

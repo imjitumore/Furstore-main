@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "./config";
 import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { Home } from "./components/Home";
 import { Collections } from "./components/Collections";
@@ -64,8 +65,7 @@ function App() {
   
     useEffect(() => {
       const getProducts = async () => {
-        const response = await fetch("/api/getProducts");
-        const result = await response.json();
+const response = await fetch(`${API_BASE_URL}/api/getProducts`);        const result = await response.json();
         setData(result.products);
       };
       getProducts();

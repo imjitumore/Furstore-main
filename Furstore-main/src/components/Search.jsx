@@ -1,4 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 import { Navbar } from "./Navbar";
 import { useEffect, useState } from "react";
 import { faStar, faStarHalf } from "@fortawesome/free-solid-svg-icons";
@@ -20,7 +21,7 @@ export const Search = () => {
 
   useEffect(() => {
     if (productName) {
-      fetch("/api/search", {
+      fetch(`${API_BASE_URL}/api/search`, {
         method: "POST",
         headers: { "Content-type": "application/json" },
         body: JSON.stringify({ name: productName }),

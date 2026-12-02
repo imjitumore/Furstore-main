@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config";
 import { Link, useNavigate } from "react-router-dom";
 import { Navbar } from "./Navbar";
 import man from "../assets/man.png";
@@ -378,7 +379,7 @@ function UserDashboard({ user, setPage }) {
     }
 
     fetch(
-      `/api/getWishlist/${loggedUser.email}`
+      `${API_BASE_URL}/api/getWishlist/${loggedUser.email}`
     )
       .then((response) => response.json())
       .then((data) => {
@@ -878,7 +879,7 @@ function WishList() {
 
 
     fetch(
-      `/api/getWishlist/${user.email}`
+      `${API_BASE_URL}/api/getWishlist/${user.email}`
     )
       .then((response) => {
 
@@ -1292,7 +1293,7 @@ function ChangePassword() {
     try {
 
       const response = await fetch(
-        `/api/changepassword/${userId}`,
+        `${API_BASE_URL}/api/changepassword/${userId}`,
         {
           method: "POST",
 

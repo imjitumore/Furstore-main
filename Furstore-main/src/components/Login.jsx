@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from "react";
+import { API_BASE_URL } from "../config";
 import { Link, useNavigate } from "react-router-dom";
 import { ToastContainer, toast } from 'react-toastify';
 import 'react-toastify/dist/ReactToastify.css';
@@ -8,7 +9,7 @@ export const Login = ({setUser}) => {
   const navigate = useNavigate()
   async function login(){
     try {
-      const response = await fetch("/api/login",{
+      const response = await fetch(`${API_BASE_URL}/api/login`, {
         method:"POST",
         headers:{"Content-type":"application/json"},
         body:JSON.stringify({email,password})

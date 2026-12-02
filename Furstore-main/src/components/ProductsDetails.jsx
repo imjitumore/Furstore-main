@@ -1,5 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { BrowserRouter, Route, Routes, useParams } from "react-router-dom";
+import { API_BASE_URL } from "../config";
 import { Navbar } from "./Navbar";
 import { Footer } from "./Footer";
 import { Cards } from "./Home";
@@ -57,8 +58,7 @@ export const ProductsDetails = ({ data , setdataa ,dataa}) => {
   useEffect(() => {
     if (!product?.name) return;
 
-    fetch(`/api/products/${encodeURIComponent(product.name)}/reviews`)
-      .then((res) => res.json())
+fetch(`${API_BASE_URL}/api/products/${encodeURIComponent(product.name)}/reviews`)      .then((res) => res.json())
       .then((data) => setReviews(Array.isArray(data) ? data : []))
       .catch((err) => console.error("Failed to fetch product reviews:", err));
   }, [product?.name]);
@@ -83,7 +83,7 @@ export const ProductsDetails = ({ data , setdataa ,dataa}) => {
 
     try {
       const response = await fetch(
-        `/api/products/${encodeURIComponent(product.name)}/reviews`,
+        `${API_BASE_URL}/api/products/${encodeURIComponent(product.name)}/reviews`,
         {
           method: "POST",
           headers: { "Content-Type": "application/json" },
@@ -118,7 +118,7 @@ export const ProductsDetails = ({ data , setdataa ,dataa}) => {
     console.log(user);
     try {
       const response = await fetch(
-        `/api/wishlist/${user.email}`,
+       `${API_BASE_URL}/api/wishlist/${user.email}`,
         {
           method: "PUT",
           headers: { "Content-Type": "application/json" },
